@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🎓 College Activity Club</title>
+<style>
+  /* Reset and base styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background particles */
+  .bg-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+
+  /* Header styles */
+  header {
+    background: linear-gradient(135deg, rgba(0,0,0,0.1), rgba(255,255,255,0.1));
+    backdrop-filter: blur(10px);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+
+  /* Navigation styles */
+  nav {
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+  }
+
+  nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  nav a:hover::before {
+    left: 100%;
+  }
+
+  nav a:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  /* Container styles */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Sections styles */
+  section {
+    background: rgba(255,255,255,0.95);
+    margin: 2rem 0;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideIn 0.6s ease forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+  }
+
+  @keyframes slideIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  section:nth-child(odd) {
+    animation-delay: 0.1s;
+  }
+
+  section:nth-child(even) {
+    animation-delay: 0.2s;
+  }
+
+  section h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  /* Form styles */
+  form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 500px;
+  }
+
+  input, select, textarea {
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+  }
+
+  button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+  }
+
+  button:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+  }
+
+  /* Stats styles */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    transform: scale(0.9);
+    animation: popIn 0.6s ease forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 4s linear infinite;
+  }
+
+  @keyframes popIn {
+    to { transform: scale(1); }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+  }
+
+  /* Card styles for events and clubs */
+  .event-card, .club-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 2rem;
+    margin: 1.5rem 0;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::before, .club-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .event-card:hover, .club-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .event-card:hover::before, .club-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .event-card h3, .club-card h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .event-card p, .club-card p {
+    color: #34495e;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Messages styling */
+  .message {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    animation: slideIn 0.3s ease;
+  }
+
+  .success {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+  }
+
+  .error {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+  }
+
+  /* Recent registrations */
+  .registration-item {
+    background: rgba(102, 126, 234, 0.1);
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    animation: slideInLeft 0.5s ease;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Responsive styles */
+  @media(max-width: 768px) {
+    header h1 { font-size: 2.5rem; }
+    .container { padding: 1rem; }
+    section { padding: 1.5rem; }
+    nav { flex-direction: column; align-items: center; }
+  }
+
+  /* Loading spinner style */
+  .loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Hidden sections */
+  .hidden {
+    display: none;
+  }
+
+  /* Active nav link style */
+  .nav-active {
+    background: rgba(255,255,255,0.3) !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+<div class="bg-particles"></div>
+
+<header>
+  <h1>🎓 College Activity Club</h1>
+  <p>Your Gateway to Campus Events & Clubs</p>
+</header>
+
+<nav>
+  <a href="#" onclick="showSection('home'); return false;" class="nav-link nav-active">🏠 Home</a>
+  <a href="#" onclick="showSection('student-registration'); return false;" class="nav-link">👨‍🎓 Student</a>
+  <a href="#" onclick="showSection('staff-registration'); return false;" class="nav-link">👨‍🏫 Staff</a>
+  <a href="#" onclick="showSection('events'); return false;" class="nav-link">🎪 Events</a>
+  <a href="#" onclick="showSection('clubs'); return false;" class="nav-link">🎯 Clubs</a>
+  <a href="#" onclick="showSection('admin'); return false;" class="nav-link">⚙️ Admin</a>
+</nav>
+
+<div class="container">
+  <!-- Home Section -->
+  <section id="home">
+    <h2>Welcome to College Activity Club! 🌟</h2>
+    <p style="font-size: 1.1rem; line-height: 1.8; color: #34495e; margin-bottom: 2rem;">
+      Your one-stop destination for all college events and club activities. Join exciting events, 
+      connect with clubs, and make your college experience unforgettable!
+    </p>
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-number" id="active-events">0</span>
+        <div class="stat-label">Active Events</div>
+      </div>
+      <div class="stat-card" style="background: linear-gradient(135deg, #48dbfb, #0abde3);">
+        <span class="stat-number" id="clubs-available">0</span>
+        <div class="stat-label">Clubs Available</div>
+      </div>
+      <div class="stat-card" style="background: linear-gradient(135deg, #ff9ff3, #f368e0);">
+        <span class="stat-number" id="registered-students">0</span>
+        <div class="stat-label">Registered Students</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Registration -->
+  <section id="student-registration" class="hidden">
+    <h2>👨‍🎓 Student Registration</h2>
+    <form id="student-form">
+      <input type="text" name="fullName" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="text" name="studentId" placeholder="Student ID" required />
+      <select name="department" required>
+        <option value="">Select Department</option>
+        <option value="BCA">BCA</option>
+        <option value="B.Sc.Computer Science">B.Sc.Computer Science</option>
+        <option value="B.Com">B.Com</option>
+        <option value="BBA">BBA</option>
+        <option value="B.A Tamil">B.A Tamil</option>
+        <option value="B.A English">B.A English</option>
+        <option value="B.Sc Maths">B.Sc Maths</option>
+        <option value="B.Sc Physics">B.Sc Physics</option>
+        <option value="B.Sc Chemistry">B.Sc Chemistry</option>
+        <option value="B.Sc Botany">B.Sc Botany</option>
+        <option value="B.Sc Zoology">B.Sc Zoology</option>
+      </select>
+      
+      <select name="year" required>
+        <option value="">Select Year</option>
+        <option value="First Year">First Year</option>
+        <option value="Second Year">Second Year</option>
+        <option value="Third Year">Third Year</option>
+        <option value="Final Year">Final Year</option>
+      </select>
+      <button type="submit">Register as Student 🚀</button>
+    </form>
+    <div id="student-message"></div>
+  </section>
+
+  <!-- Staff Registration -->
+  <section id="staff-registration" class="hidden">
+    <h2>👨‍🏫 Staff Registration</h2>
+    <form id="staff-form">
+      <input type="text" name="fullName" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="text" name="staffId" placeholder="Staff ID" required />
+      <select name="department" required>
+        <option value="">Select Department</option>
+        <option value="BCA">BCA</option>
+        <option value="B.Sc.Computer Science">B.Sc.Computer Science</option>
+        <option value="B.Com">B.Com</option>
+        <option value="BBA">BBA</option>
+        <option value="B.A Tamil">B.A Tamil</option>
+        <option value="B.A English">B.A English</option>
+        <option value="B.Sc Maths">B.Sc Maths</option>
+        <option value="B.Sc Physics">B.Sc Physics</option>
+        <option value="B.Sc Chemistry">B.Sc Chemistry</option>
+        <option value="B.Sc Botany">B.Sc Botany</option>
+        <option value="B.Sc Zoology">B.Sc Zoology</option>
+      </select>
+      
+      <input type="text" name="position" placeholder="Position/Designation" required />
+      <button type="submit">Register as Staff 👔</button>
+    </form>
+    <div id="staff-message"></div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" class="hidden">
+    <h2>🎪 Upcoming Events</h2>
+    <div id="events-list"></div>
+    <h3 style="margin-top: 3rem; color: #2c3e50;">📝 Register for Event</h3>
+    <form id="event-registration-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <select name="eventId" required>
+        <option value="">Choose an event</option>
+      </select>
+      <button type="submit">Register for Event 🎉</button>
+    </form>
+    <div id="event-registration-message"></div>
+  </section>
+
+  <!-- Clubs -->
+  <section id="clubs" class="hidden">
+    <h2>🎯 College Clubs</h2>
+    <div id="clubs-list"></div>
+    <h3 style="margin-top: 3rem; color: #2c3e50;">🤝 Join a Club</h3>
+    <form id="club-join-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <select name="clubId" required>
+        <option value="">Choose a club</option>
+      </select>
+      <button type="submit">Join Club 🌟</button>
+    </form>
+    <div id="club-message"></div>
+  </section>
+
+  <!-- Admin Panel -->
+  <section id="admin" class="hidden">
+    <h2>⚙️ Admin Panel</h2>
+    <h3 style="color: #2c3e50;">📅 Add New Event</h3>
+    <form id="event-form">
+      <input type="text" name="eventName" placeholder="Event Name" required />
+      <input type="date" name="eventDate" required />
+      <input type="time" name="eventTime" required />
+      <input type="text" name="venue" placeholder="Venue" required />
+      <textarea name="description" placeholder="Event Description" rows="4" required></textarea>
+      <button type="submit">Add Event ➕</button>
+    </form>
+    <div id="event-message"></div>
+    
+    <h3 style="margin-top: 3rem; color: #2c3e50;">📊 Recent Registrations</h3>
+    <div id="recent-registrations"></div>
+  </section>
+</div>
+<script type="module">
+  // Firebase v12 modular SDK imports
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+  import { getDatabase, ref, onValue, get, set, update, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+  // Your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyDzJ_PSBxYVkebN5MuHPkC2yij_UqvfTmk",
+    authDomain: "webapp-62191.firebaseapp.com",
+    databaseURL: "https://webapp-62191-default-rtdb.firebaseio.com",
+    projectId: "webapp-62191",
+    storageBucket: "webapp-62191.appspot.com",
+    messagingSenderId: "688926191222",
+    appId: "1:688926191222:web:d197e3c68d8d6f0d86f957",
+    measurementId: "G-J57EEDQYLQ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  try { getAnalytics(app); } catch (e) { /* analytics optional in file:// */ }
+  const db = getDatabase(app);
+  // App state (populated from Firebase)
+  let students = [];
+  let staff = [];
+  let events = [];
+  let clubs = [];
+  let departments = [];
+  let registrations = [];
+
+  // Default seed data (used only if DB is empty)
+  const DEFAULT_CLUBS = [
+    { clubName: 'Coding Club', description: 'Programming, hackathons, and coding workshops.' },
+    { clubName: 'Sports Club', description: 'Inter-college sports, fitness, and tournaments.' },
+    { clubName: 'Nature Club', description: 'Environmental awareness and sustainability activities.' },
+    { clubName: 'Cultural Club', description: 'Music, dance, drama, and cultural festivals.' },
+    { clubName: 'Media Club', description: 'Photography, film, and digital media production.' }
+  ];
+  const DEFAULT_DEPARTMENTS = [
+    'BCA',
+    'B.Sc.Computer Science',
+    'B.Com',
+    'BBA',
+    'B.A Tamil',
+    'B.A English',
+    'B.Sc Maths',
+    'B.Sc Physics',
+    'B.Sc Chemistry',
+    'B.Sc Botany',
+    'B.Sc Zoology'
+  ];
+
+  async function seedIfEmpty() {
+    // Seed clubs
+    const clubsSnap = await get(ref(db, 'clubs'));
+    if (!clubsSnap.exists()) {
+      const updates = {};
+      DEFAULT_CLUBS.forEach(c => {
+        const key = push(ref(db, 'clubs')).key;
+        updates[`clubs/${key}`] = { ...c, createdAt: serverTimestamp() };
+      });
+      await update(ref(db), updates);
+    }
+    // Seed departments (stored as an array of strings)
+    const deptSnap = await get(ref(db, 'departments'));
+    if (!deptSnap.exists()) {
+      await set(ref(db, 'departments'), DEFAULT_DEPARTMENTS);
+    }
+  }
+
+  // Live listeners
+  function attachListeners() {
+    onValue(ref(db, 'events'), snap => {
+      const val = snap.val() || {};
+      events = Object.entries(val).map(([k, v]) => ({ _id: k, ...v }));
+      // If no events yet, keep UI consistent
+      if (document.getElementById('events')) {
+        if (!document.getElementById('events').classList.contains('hidden')) {
+          loadEvents();
+        }
+      }
+      loadStats();
+    });
+    onValue(ref(db, 'clubs'), snap => {
+      const val = snap.val() || {};
+      clubs = Object.entries(val).map(([k, v]) => ({ _id: k, ...v }));
+      if (document.getElementById('clubs')) {
+        if (!document.getElementById('clubs').classList.contains('hidden')) {
+          loadClubs();
+        }
+      }
+      loadStats();
+    });
+    onValue(ref(db, 'departments'), snap => {
+      departments = snap.val() || [];
+      populateDepartmentSelects();
+    });
+    onValue(ref(db, 'students'), snap => {
+      const val = snap.val() || {};
+      students = Object.values(val);
+      loadStats();
+    });
+    onValue(ref(db, 'staff'), snap => {
+      const val = snap.val() || {};
+      staff = Object.values(val);
+    });
+    onValue(ref(db, 'registrations'), snap => {
+      const val = snap.val() || {};
+      registrations = Object.entries(val).map(([k, v]) => ({ _id: k, ...v }));
+      // Update recent registrations if admin section is visible
+      if (!document.getElementById('admin').classList.contains('hidden')) {
+        loadRecentRegistrations();
+      }
+    });
+  }
+
+  function populateDepartmentSelects() {
+    const studentDept = document.querySelector('#student-form select[name="department"]');
+    const staffDept = document.querySelector('#staff-form select[name="department"]');
+    if (!studentDept || !staffDept) return;
+    const opts = ['<option value="">Select Department</option>']
+      .concat(departments.map(d => `<option value="${d}">${d}</option>`))
+      .join('');
+    studentDept.innerHTML = opts;
+    staffDept.innerHTML = opts;
+  }
+
+  // Create particles background
+  function createParticles() {
+    const container = document.querySelector('.bg-particles');
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 6 + 's';
+      p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      container.appendChild(p);
+    }
+  }
+
+  // Navigation
+  function showSection(sectionId) {
+    document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(sectionId).classList.remove('hidden');
+
+    // Update nav active state
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('nav-active');
+      if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(sectionId)) {
+        link.classList.add('nav-active');
+      }
+    });
+
+    // Load data
+    if (sectionId === 'home') loadStats();
+    if (sectionId === 'events') {
+      loadEvents();
+    }
+    if (sectionId === 'clubs') {
+      loadClubs();
+    }
+    if (sectionId === 'admin') {
+      loadRecentRegistrations();
+    }
+  }
+  // Expose for inline onclick handlers (module scope doesn't attach to window by default)
+  window.showSection = showSection;
+
+  // Load stats
+  function loadStats() {
+    document.getElementById('active-events').textContent = events.length;
+    document.getElementById('clubs-available').textContent = clubs.length;
+    document.getElementById('registered-students').textContent = students.length;
+  }
+
+  // Load events
+  function loadEvents() {
+    const listEl = document.getElementById('events-list');
+    const selectEl = document.querySelector('#event-registration-form select[name="eventId"]');
+    listEl.innerHTML = events.map(e => `
+      <div class="event-card">
+        <h3>${e.eventName}</h3>
+        <p><strong>Date:</strong> ${formatDate(e.eventDate)} | <strong>Time:</strong> ${e.eventTime}</p>
+        <p><strong>Venue:</strong> ${e.venue}</p>
+        <p>${e.description}</p>
+      </div>
+    `).join('');
+    selectEl.innerHTML = '<option value="">Choose an event</option>' + events.map(e => `<option value="${e._id}">${e.eventName}</option>`).join('');
+  }
+
+  // Load clubs
+  function loadClubs() {
+    const listEl = document.getElementById('clubs-list');
+    const selectEl = document.querySelector('#club-join-form select[name="clubId"]');
+    listEl.innerHTML = clubs.map(c => `
+      <div class="club-card">
+        <h3>${c.clubName}</h3>
+        <p>${c.description}</p>
+      </div>
+    `).join('');
+    selectEl.innerHTML = '<option value="">Choose a club</option>' + clubs.map(c => `<option value="${c._id}">${c.clubName}</option>`).join('');
+  }
+
+  // Load recent registrations
+  function loadRecentRegistrations() {
+    const container = document.getElementById('recent-registrations');
+    const recent = registrations.slice(-5).reverse();
+    if (recent.length === 0) {
+      container.innerHTML = '<p style="color:#7f8c8d;font-style:italic;">No registrations yet</p>';
+      return;
+    }
+    container.innerHTML = recent.map((r, i) => `
+      <div class="registration-item" style="animation-delay: ${i * 0.1}s;">
+        ${r.name} - ${r.type === 'event' ? 'Event' : 'Club'} Registration
+        <small style="display:block;margin-top:0.5rem;opacity:0.7;">${new Date(r.createdAt).toLocaleString()}</small>
+      </div>
+    `).join('');
+  }
+
+  // Utility functions
+  function formatDate(dateStr) {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function showMessage(elementId, message, type='success') {
+    const el = document.getElementById(elementId);
+    el.innerHTML = `<div class="message ${type}">${message}</div>`;
+    setTimeout(() => { el.innerHTML = ''; }, 5000);
+  }
+
+  function generateId() {
+    return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+  }
+
+  // Event listeners
+  document.addEventListener('DOMContentLoaded', async () => {
+    createParticles();
+    showSection('home');
+    try {
+      await seedIfEmpty();
+    } catch (e) {
+      console.warn('Seeding skipped or failed:', e);
+    }
+    attachListeners();
+
+    // Student registration
+    document.getElementById('student-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      if (students.some(s => s.email === data.email || s.studentId === data.studentId)) {
+        showMessage('student-message', 'Email or Student ID already exists!', 'error');
+        return;
+      }
+      try {
+        await push(ref(db, 'students'), { ...data, createdAt: serverTimestamp() });
+        showMessage('student-message', 'Student registered successfully!');
+      } catch (err) {
+        showMessage('student-message', 'Failed to register student!', 'error');
+        return;
+      }
+      e.target.reset();
+    });
+
+    // Staff registration
+    document.getElementById('staff-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      if (staff.some(s => s.email === data.email || s.staffId === data.staffId)) {
+        showMessage('staff-message', 'Email or Staff ID already exists!', 'error');
+        return;
+      }
+      try {
+        await push(ref(db, 'staff'), { ...data, createdAt: serverTimestamp() });
+        showMessage('staff-message', 'Staff registered successfully!');
+      } catch (err) {
+        showMessage('staff-message', 'Failed to register staff!', 'error');
+        return;
+      }
+      e.target.reset();
+    });
+
+    // Add new event (admin)
+    document.getElementById('event-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      try {
+        await push(ref(db, 'events'), { ...data, createdAt: serverTimestamp() });
+        showMessage('event-message', 'Event added successfully!');
+      } catch (err) {
+        showMessage('event-message', 'Failed to add event!', 'error');
+        return;
+      }
+      e.target.reset();
+    });
+
+    // Register for event
+    document.getElementById('event-registration-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      if (registrations.some(r => r.email === data.email && r.eventId === data.eventId && r.type === 'event')) {
+        showMessage('event-registration-message', 'Already registered for this event!', 'error');
+        return;
+      }
+      try {
+        await push(ref(db, 'registrations'), { ...data, type: 'event', createdAt: serverTimestamp() });
+        showMessage('event-registration-message', 'Registered successfully!');
+      } catch (err) {
+        showMessage('event-registration-message', 'Failed to register!', 'error');
+        return;
+      }
+      e.target.reset();
+    });
+
+    // Join a club
+    document.getElementById('club-join-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      if (registrations.some(r => r.email === data.email && r.clubId === data.clubId && r.type === 'club')) {
+        showMessage('club-message', 'Already joined this club!', 'error');
+        return;
+      }
+      try {
+        await push(ref(db, 'registrations'), { ...data, type: 'club', createdAt: serverTimestamp() });
+        showMessage('club-message', 'Joined the club successfully!');
+      } catch (err) {
+        showMessage('club-message', 'Failed to join club!', 'error');
+        return;
+      }
+      e.target.reset();
+    });
+  });
+</script>
+</body>
+</html>
